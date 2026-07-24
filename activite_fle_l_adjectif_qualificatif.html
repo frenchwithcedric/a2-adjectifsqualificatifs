@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Adjectif Qualificatif - French with Cédric</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome CDN for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-bg': '#FCEED4',
+                        'brand-frame': '#A8A8A8',
+                        'brand-blue': '#1E3A8A',
+                        'brand-red': '#D83A38',
+                        'brand-blue-hover': '#1d3273',
+                        'brand-yellow': '#F59E0B'
+                    },
+                    fontFamily: {
+                        heading: ['Fredoka', 'sans-serif'],
+                        body: ['Nunito', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FCEED4;
+            font-family: 'Nunito', sans-serif;
+            color: #1F2937;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Fredoka', cursive, sans-serif;
+        }
+        .adj-highlight {
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .adj-highlight.highlighted {
+            background-color: #FDE047;
+            color: #1E3A8A;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .shake {
+            animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+        }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+        .pop-in {
+            animation: popIn 0.3s ease-out forwards;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.95); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="bg-white border-b-4 border-brand-frame shadow-sm sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center space-x-3">
+                <span class="bg-brand-red text-white text-xl font-heading px-3 py-1 rounded-xl shadow-sm">A2</span>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-bold text-brand-red font-heading leading-none">French with Cédric</h1>
+                    <p class="text-xs text-gray-600 font-semibold">Grammaire FLE • L'Adjectif Qualificatif</p>
+                </div>
+            </div>
+
+            <!-- NAVIGATION TABS -->
+            <nav class="flex items-center space-x-1 sm:space-x-2">
+                <button onclick="switchTab('page1')" id="nav-page1" class="nav-btn px-3 py-2 rounded-xl text-sm md:text-base font-bold transition flex items-center gap-1">
+                    <i class="fa-solid fa-bullseye"></i> <span class="hidden sm:inline">1. Objectifs</span>
+                </button>
+                <button onclick="switchTab('page2')" id="nav-page2" class="nav-btn px-3 py-2 rounded-xl text-sm md:text-base font-bold transition flex items-center gap-1">
+                    <i class="fa-solid fa-book-open"></i> <span class="hidden sm:inline">2. Théorie</span>
+                </button>
+                <button onclick="switchTab('page3')" id="nav-page3" class="nav-btn px-3 py-2 rounded-xl text-sm md:text-base font-bold transition flex items-center gap-1">
+                    <i class="fa-solid fa-gamepad"></i> <span class="hidden sm:inline">3. Pratique</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="max-w-4xl mx-auto px-4 py-6 flex-grow w-full">
+
+        <!-- ================= PAGE 1: OBJECTIFS ================= -->
+        <section id="page1" class="page-content space-y-6 pop-in">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border-4 border-brand-frame shadow-lg">
+                <div class="flex items-center gap-4 border-b-2 border-gray-100 pb-4 mb-6">
+                    <div class="w-14 h-14 bg-brand-red/10 text-brand-red rounded-2xl flex items-center justify-center text-3xl font-bold">
+                        <i class="fa-solid fa-flag-checkered"></i>
+                    </div>
+                    <div>
+                        <span class="text-sm font-bold text-brand-blue uppercase tracking-wider">Niveau A2 (CECRL)</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-brand-red font-heading">1. Objectifs de la leçon</h2>
+                    </div>
+                </div>
+
+                <p class="text-gray-700 text-lg mb-6 leading-relaxed">
+                    À la fin de cette leçon et des activités interactives, tu seras capable de maîtriser la place et les accords des adjectifs en français !
+                </p>
+
+                <div class="space-y-4">
+                    <div class="flex items-start gap-4 p-4 rounded-2xl bg-brand-bg/60 border-2 border-amber-200">
+                        <div class="bg-brand-blue text-white rounded-full w-8 h-8 flex items-center justify-center shrink-0 mt-1 font-bold">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <p class="text-lg font-semibold text-gray-800">
+                            Je peux placer un adjectif avant ou après le nom auquel il se rapporte.
+                        </p>
+                    </div>
+
+                    <div class="flex items-start gap-4 p-4 rounded-2xl bg-brand-bg/60 border-2 border-amber-200">
+                        <div class="bg-brand-blue text-white rounded-full w-8 h-8 flex items-center justify-center shrink-0 mt-1 font-bold">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <p class="text-lg font-semibold text-gray-800">
+                            Je peux accorder les adjectifs au féminin et/ou au pluriel avec le nom auquel il se rapporte.
+                        </p>
+                    </div>
+
+                    <div class="flex items-start gap-4 p-4 rounded-2xl bg-brand-bg/60 border-2 border-amber-200">
+                        <div class="bg-brand-blue text-white rounded-full w-8 h-8 flex items-center justify-center shrink-0 mt-1 font-bold">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <p class="text-lg font-semibold text-gray-800">
+                            Je peux accorder les adjectifs <span class="text-brand-red font-bold">nouveau, beau, vieux</span> devant un nom masculin singulier commençant par une voyelle ou un 'h' muet.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex justify-end">
+                    <button onclick="switchTab('page2')" class="bg-brand-blue hover:bg-brand-blue-hover text-white text-lg font-bold px-8 py-4 rounded-2xl shadow-lg hover:shadow-xl transition flex items-center gap-3 transform hover:-translate-y-1">
+                        <span>Passer aux Règles & Théories</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 2: THÉORIE ================= -->
+        <section id="page2" class="page-content space-y-6 hidden pop-in">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border-4 border-brand-frame shadow-lg space-y-8">
+                
+                <!-- HEADER THÉORIE -->
+                <div class="border-b-2 border-gray-100 pb-4">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-brand-red font-heading flex items-center gap-3">
+                        <i class="fa-solid fa-lightbulb text-amber-500"></i>
+                        2. Théories & Règles
+                    </h2>
+                </div>
+
+                <!-- J'OBSERVE -->
+                <div class="bg-amber-50/80 border-2 border-amber-200 rounded-2xl p-5 sm:p-6 space-y-4">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <h3 class="text-xl font-bold text-brand-blue font-heading flex items-center gap-2">
+                            <i class="fa-solid fa-magnifying-glass"></i> J'observe quelques exemples
+                        </h3>
+                        <button onclick="toggleHighlighting()" id="toggle-adj-btn" class="bg-brand-yellow hover:bg-amber-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow transition">
+                            <i class="fa-solid fa-eye"></i> Afficher / Masquer les adjectifs
+                        </button>
+                    </div>
+                    <p class="text-sm text-gray-600 italic">Clique sur le bouton ci-dessus pour révéler les adjectifs qualificatifs !</p>
+
+                    <div id="observation-text" class="text-gray-800 leading-relaxed space-y-3 bg-white p-4 rounded-xl border border-amber-200 text-base sm:text-lg">
+                        <p class="font-medium text-brand-red">
+                            Madame, Monsieur, approchez ! Bienvenue dans notre jeu télévisé. Lisez les <span class="adj-highlight">petites</span> descriptions et identifiez les objets <span class="adj-highlight">suivants</span>.
+                        </p>
+                        <p>
+                            <strong class="text-brand-blue"><span class="adj-highlight">Premier</span> objet :</strong> C'est un <span class="adj-highlight">vieil</span> objet qui existe en <span class="adj-highlight">différents</span> modèles. Avec cet objet, je peux écrire des informations <span class="adj-highlight">importantes</span> sur du papier <span class="adj-highlight">blanc</span> ou du papier <span class="adj-highlight">coloré</span>. Quel est cet objet ?
+                        </p>
+                        <p>
+                            <strong class="text-brand-blue"><span class="adj-highlight">Deuxième</span> objet :</strong> C'est un objet <span class="adj-highlight">moderne</span> et <span class="adj-highlight">électronique</span>. Il aide à lire des <span class="adj-highlight">longs</span> textes sur le web, à regarder des vidéos <span class="adj-highlight">intéressantes</span> ou à avoir des relations <span class="adj-highlight">amicales</span> sur les réseaux <span class="adj-highlight">sociaux</span>. Quel est cet objet ?
+                        </p>
+                        <p>
+                            <strong class="text-brand-blue"><span class="adj-highlight">Troisième</span> objet :</strong> C'est un objet <span class="adj-highlight">important</span>. Pour avoir cet objet, je dois utiliser ma carte <span class="adj-highlight">bancaire</span>. C'est un objet <span class="adj-highlight">rectangulaire</span>. C'est un objet <span class="adj-highlight">léger</span>. Quel est cet objet ?
+                        </p>
+                    </div>
+                </div>
+
+                <!-- JE MÉMORISE -->
+                <div class="space-y-6">
+                    <div class="bg-blue-50 border-2 border-brand-blue/20 p-5 rounded-2xl">
+                        <h3 class="text-xl font-bold text-brand-blue font-heading mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-brain"></i> Règle générale : APRÈS le nom
+                        </h3>
+                        <p class="text-gray-800 text-lg leading-relaxed">
+                            En général, l'adjectif qualificatif se place <strong>APRÈS</strong> le nom.
+                        </p>
+                        <div class="mt-3 bg-white p-3 rounded-xl border border-blue-200 text-gray-700 italic">
+                            « C'est un objet <span class="bg-yellow-200 px-1 font-bold text-brand-blue rounded">moderne</span> et <span class="bg-yellow-200 px-1 font-bold text-brand-blue rounded">électronique</span>. Il aide à regarder des vidéos <span class="bg-yellow-200 px-1 font-bold text-brand-blue rounded">intéressantes</span> ou à avoir des relations <span class="bg-yellow-200 px-1 font-bold text-brand-blue rounded">amicales</span>. »
+                        </div>
+                    </div>
+
+                    <!-- EXCEPTION : LES 5 CAS -->
+                    <div class="bg-red-50 border-2 border-brand-red/20 p-5 sm:p-6 rounded-2xl space-y-4">
+                        <h3 class="text-xl sm:text-2xl font-bold text-brand-red font-heading flex items-center gap-2">
+                            <i class="fa-solid fa-triangle-exclamation"></i> Attention : 5 catégories d'adjectifs AVANT le nom !
+                        </h3>
+                        <p class="text-gray-800 font-medium">
+                            Ces adjectifs courts et fréquents se placent généralement <strong>AVANT</strong> le nom :
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 font-medium">
+                            <div class="bg-white p-3 rounded-xl border border-red-200 shadow-sm">
+                                <span class="text-brand-red font-bold block"><i class="fa-solid fa-sparkles"></i> 1. Beauté</span>
+                                <span class="text-gray-800">beau / bel / belle, joli / jolie</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-red-200 shadow-sm">
+                                <span class="text-brand-red font-bold block"><i class="fa-solid fa-hourglass-half"></i> 2. Âge</span>
+                                <span class="text-gray-800">nouveau / nouvel / nouvelle, jeune, ancien / ancienne, vieux / vieil / vieille</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-red-200 shadow-sm">
+                                <span class="text-brand-red font-bold block"><i class="fa-solid fa-list-ol"></i> 3. Nombre</span>
+                                <span class="text-gray-800">premier / première, deuxième, troisième, quatrième...</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-red-200 shadow-sm">
+                                <span class="text-brand-red font-bold block"><i class="fa-solid fa-thumbs-up"></i> 4. Jugement / Qualité</span>
+                                <span class="text-gray-800">bon / bonne, délicieux / délicieuse, excellent / excellente, mauvais / mauvaise, meilleur, pire</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-red-200 shadow-sm md:col-span-2">
+                                <span class="text-brand-red font-bold block"><i class="fa-solid fa-ruler-vertical"></i> 5. Taille & Dimension</span>
+                                <span class="text-gray-800">grand / grande, petit / petite, gros / grosse, long / longue</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl border-l-4 border-brand-red text-gray-800">
+                            <strong>Exemples :</strong>
+                            <ul class="list-disc list-inside mt-1 space-y-1 text-gray-700">
+                                <li>Lisez les <span class="font-bold text-brand-red">petites</span> descriptions.</li>
+                                <li>C'est un <span class="font-bold text-brand-red">vieil</span> objet.</li>
+                                <li>Il aide à lire de <span class="font-bold text-brand-red">longs</span> textes sur le web.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- RAPPEL DES ACCORDS -->
+                    <div class="bg-white p-5 rounded-2xl border-2 border-brand-frame space-y-3">
+                        <h4 class="font-bold text-lg text-brand-blue font-heading flex items-center gap-2">
+                            <i class="fa-solid fa-pen-ruler"></i> Rappel sur les accords (Genre et Nombre)
+                        </h4>
+                        <p class="text-gray-700 leading-relaxed">
+                            L'adjectif s'accorde toujours en <strong>genre</strong> (masculin / féminin) et en <strong>nombre</strong> (singulier / pluriel) avec le nom :
+                        </p>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-sm font-semibold">
+                            <div class="bg-gray-100 p-2 rounded-lg">Masculin Singulier<br><span class="text-brand-blue font-bold">Un petit livre</span></div>
+                            <div class="bg-gray-100 p-2 rounded-lg">Féminin Singulier<br><span class="text-brand-blue font-bold">Une petite maison</span><br><span class="text-brand-red font-bold text-xs">(+ E)</span></div>
+                            <div class="bg-gray-100 p-2 rounded-lg">Masculin Pluriel<br><span class="text-brand-blue font-bold">Des petits livres</span><br><span class="text-brand-red font-bold text-xs">(+ S)</span></div>
+                            <div class="bg-gray-100 p-2 rounded-lg">Féminin Pluriel<br><span class="text-brand-blue font-bold">Des petites maisons</span><br><span class="text-brand-red font-bold text-xs">(+ ES)</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NAVIGATION BUTTON -->
+                <div class="flex justify-between items-center pt-4 border-t-2 border-gray-100">
+                    <button onclick="switchTab('page1')" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold px-5 py-3 rounded-xl transition flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-left"></i> Précédent
+                    </button>
+                    <button onclick="switchTab('page3')" class="bg-brand-blue hover:bg-brand-blue-hover text-white text-lg font-bold px-8 py-4 rounded-2xl shadow-lg hover:shadow-xl transition flex items-center gap-3 transform hover:-translate-y-1">
+                        <span>Accéder aux Jeux Interactifs</span>
+                        <i class="fa-solid fa-gamepad"></i>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= PAGE 3: JEUX INTERACTIFS ================= -->
+        <section id="page3" class="page-content space-y-6 hidden pop-in">
+            <!-- CONTAINER DES JEUX (FOND #A8A8A8 SPECIFIÉ) -->
+            <div class="bg-[#A8A8A8] rounded-3xl p-4 sm:p-6 shadow-xl border-4 border-gray-600 text-gray-900">
+                
+                <!-- ENTÊTE DE JEU ET SCORE GLOBAL -->
+                <div class="bg-white rounded-2xl p-4 mb-6 shadow-md flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-brand-red font-heading">3. Un peu de pratique</h2>
+                        <p class="text-xs sm:text-sm text-gray-600 font-semibold">Choisis un jeu, gagne des points et entre au classement !</p>
+                    </div>
+
+                    <!-- GLOBAL SCORE BOARD -->
+                    <div class="flex items-center gap-3 bg-amber-100 px-4 py-2 rounded-xl border border-amber-300">
+                        <i class="fa-solid fa-trophy text-brand-yellow text-2xl"></i>
+                        <div>
+                            <div class="text-xs uppercase font-bold text-amber-800">Score total</div>
+                            <div id="global-score-display" class="text-xl font-black text-brand-blue font-heading">0 pts</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MENU SELECTION DE JEU -->
+                <div id="game-menu" class="space-y-4">
+                    <h3 class="text-xl font-bold text-white font-heading text-center mb-4">Choisis ton défi ludique :</h3>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- JEU 1 -->
+                        <div onclick="startGame(1)" class="bg-white hover:bg-amber-50 cursor-pointer p-5 rounded-2xl shadow-lg border-b-4 border-brand-blue transition transform hover:-translate-y-1 flex flex-col justify-between">
+                            <div>
+                                <div class="w-12 h-12 bg-blue-100 text-brand-blue rounded-xl flex items-center justify-center text-2xl font-bold mb-3">
+                                    <i class="fa-solid fa-arrows-left-right"></i>
+                                </div>
+                                <h4 class="font-bold text-lg text-brand-blue font-heading">Jeu 1 : Avant ou Après ?</h4>
+                                <p class="text-xs text-gray-600 mt-2">Choisis la bonne position de l'adjectif dans la phrase.</p>
+                            </div>
+                            <div class="mt-4 flex justify-between items-center text-xs font-bold text-brand-red">
+                                <span>5 questions aléatoires</span>
+                                <i class="fa-solid fa-play"></i>
+                            </div>
+                        </div>
+
+                        <!-- JEU 2 -->
+                        <div onclick="startGame(2)" class="bg-white hover:bg-amber-50 cursor-pointer p-5 rounded-2xl shadow-lg border-b-4 border-brand-blue transition transform hover:-translate-y-1 flex flex-col justify-between">
+                            <div>
+                                <div class="w-12 h-12 bg-red-100 text-brand-red rounded-xl flex items-center justify-center text-2xl font-bold mb-3">
+                                    <i class="fa-solid fa-list-check"></i>
+                                </div>
+                                <h4 class="font-bold text-lg text-brand-blue font-heading">Jeu 2 : La Bonne Phrase</h4>
+                                <p class="text-xs text-gray-600 mt-2">Sélectionne la seule phrase correcte parmi 4 choix.</p>
+                            </div>
+                            <div class="mt-4 flex justify-between items-center text-xs font-bold text-brand-red">
+                                <span>5 questions aléatoires</span>
+                                <i class="fa-solid fa-play"></i>
+                            </div>
+                        </div>
+
+                        <!-- JEU 3 -->
+                        <div onclick="startGame(3)" class="bg-white hover:bg-amber-50 cursor-pointer p-5 rounded-2xl shadow-lg border-b-4 border-brand-blue transition transform hover:-translate-y-1 flex flex-col justify-between">
+                            <div>
+                                <div class="w-12 h-12 bg-green-100 text-green-700 rounded-xl flex items-center justify-center text-2xl font-bold mb-3">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                </div>
+                                <h4 class="font-bold text-lg text-brand-blue font-heading">Jeu 3 : Accordeur de Mots</h4>
+                                <p class="text-xs text-gray-600 mt-2">Assemble le nom et l'adjectif avec le bon accord !</p>
+                            </div>
+                            <div class="mt-4 flex justify-between items-center text-xs font-bold text-brand-red">
+                                <span>5 questions aléatoires</span>
+                                <i class="fa-solid fa-play"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CLASSEMENT LEADERBOARD -->
+                    <div class="bg-white rounded-2xl p-5 shadow-md mt-6">
+                        <h4 class="font-bold text-lg text-brand-blue font-heading mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-ranking-star text-brand-yellow"></i> Classement des Champions
+                        </h4>
+                        <div id="leaderboard-list" class="space-y-2 text-sm text-gray-700">
+                            <!-- JS loaded dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ZONE DE JEU ACTIVE -->
+                <div id="game-play-area" class="hidden space-y-6">
+                    
+                    <!-- BARRE DE PROGRESSION & RETOUR MENU -->
+                    <div class="bg-white p-3 rounded-xl flex items-center justify-between gap-4 shadow-sm">
+                        <button onclick="backToGameMenu()" class="text-xs sm:text-sm font-bold text-gray-600 hover:text-brand-red flex items-center gap-1">
+                            <i class="fa-solid fa-arrow-left"></i> Menu
+                        </button>
+
+                        <div class="flex-grow max-w-md mx-2">
+                            <div class="flex justify-between text-xs font-bold text-gray-600 mb-1">
+                                <span id="question-count-text">Question 1/5</span>
+                                <span id="session-score-text">Score: 0</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
+                                <div id="game-progress-bar" class="bg-brand-blue h-3 rounded-full transition-all duration-300" style="width: 20%"></div>
+                            </div>
+                        </div>
+
+                        <div class="text-sm font-bold text-brand-yellow flex items-center gap-1">
+                            <i class="fa-solid fa-star"></i> <span id="current-round-pts">+10 pts</span>
+                        </div>
+                    </div>
+
+                    <!-- CONTAINER PRINCIPAL DU JEU -->
+                    <div class="bg-white rounded-2xl p-6 shadow-xl min-h-[300px] flex flex-col justify-between">
+                        <div id="game-question-container" class="space-y-6">
+                            <!-- Contenu injecté dynamiquement par JS -->
+                        </div>
+
+                        <!-- FEEDBACK MESSAGE -->
+                        <div id="game-feedback" class="hidden mt-4 p-4 rounded-xl text-center font-bold text-sm sm:text-base pop-in">
+                        </div>
+
+                        <!-- BOUTON SUIVANT -->
+                        <div class="mt-6 flex justify-end">
+                            <button id="next-q-btn" onclick="nextQuestion()" class="hidden bg-brand-blue hover:bg-brand-blue-hover text-white font-bold px-6 py-3 rounded-xl shadow transition flex items-center gap-2">
+                                <span>Question suivante</span>
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ECRAN DE FIN DE JEU -->
+                <div id="game-end-screen" class="hidden bg-white rounded-2xl p-6 sm:p-8 text-center space-y-6 shadow-xl pop-in">
+                    <div class="w-20 h-20 bg-amber-100 text-brand-yellow rounded-full flex items-center justify-center text-4xl mx-auto border-4 border-amber-300">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+
+                    <h3 class="text-2xl sm:text-3xl font-bold text-brand-blue font-heading">Bravo ! Mission accomplie !</h3>
+                    <p class="text-gray-600 text-lg">Tu as terminé la série de questions.</p>
+
+                    <div class="bg-brand-bg p-4 rounded-xl max-w-xs mx-auto border border-amber-200">
+                        <div class="text-sm text-gray-600 font-bold">Ton score pour cette partie</div>
+                        <div id="end-session-score" class="text-3xl font-black text-brand-red font-heading">0 / 50 pts</div>
+                    </div>
+
+                    <!-- FORMULAIRE CLASSEMENT -->
+                    <div class="max-w-md mx-auto space-y-3 bg-gray-50 p-4 rounded-xl border border-gray-200">
+                        <label for="player-name" class="block text-sm font-bold text-gray-700">
+                            Inscris ton prénom pour enregistrer ton score au classement :
+                        </label>
+                        <div class="flex gap-2">
+                            <input type="text" id="player-name" placeholder="Ex: Lucas" class="flex-grow border-2 border-gray-300 rounded-xl px-3 py-2 text-base focus:border-brand-blue focus:outline-none font-bold text-gray-800">
+                            <button onclick="saveScore()" class="bg-brand-blue hover:bg-brand-blue-hover text-white font-bold px-4 py-2 rounded-xl transition">
+                                Enregistrer
+                            </button>
+                        </div>
+                        <p id="save-confirm-msg" class="text-xs text-green-600 font-bold hidden"><i class="fa-solid fa-circle-check"></i> Score enregistré avec succès !</p>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-4 pt-4 border-t border-gray-200">
+                        <button onclick="restartCurrentGame()" class="bg-brand-yellow hover:bg-amber-600 text-white font-bold px-6 py-3 rounded-xl transition flex items-center gap-2">
+                            <i class="fa-solid fa-rotate-right"></i> Recommencer ce jeu (nouvelles questions)
+                        </button>
+                        <button onclick="backToGameMenu()" class="bg-brand-blue hover:bg-brand-blue-hover text-white font-bold px-6 py-3 rounded-xl transition flex items-center gap-2">
+                            <i class="fa-solid fa-list"></i> Retour au menu
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER / COPYRIGHT -->
+    <footer class="bg-white border-t border-gray-300 py-4 px-4 text-center text-xs sm:text-sm text-gray-600 font-semibold mt-8">
+        <p>Créé par <strong class="text-brand-red">French with Cédric</strong> © 2026. Tous droits réservés.</p>
+    </footer>
+
+    <!-- JAVASCRIPT APP LOGIC -->
+    <script>
+        // NAVIGATION LOGIC
+        function switchTab(pageId) {
+            document.querySelectorAll('.page-content').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById(pageId);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+
+            ['page1', 'page2', 'page3'].forEach(id => {
+                const btn = document.getElementById(`nav-${id}`);
+                if (btn) {
+                    if (id === pageId) {
+                        btn.className = "nav-btn px-3 py-2 rounded-xl text-sm md:text-base font-bold transition flex items-center gap-1 bg-brand-red text-white shadow-sm";
+                    } else {
+                        btn.className = "nav-btn px-3 py-2 rounded-xl text-sm md:text-base font-bold transition flex items-center gap-1 text-brand-blue hover:bg-amber-100";
+                    }
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleHighlighting() {
+            const highlights = document.querySelectorAll('.adj-highlight');
+            const btn = document.getElementById('toggle-adj-btn');
+            let isHighlighted = false;
+
+            highlights.forEach(el => {
+                if (el.classList.contains('highlighted')) {
+                    isHighlighted = true;
+                }
+            });
+
+            highlights.forEach(el => {
+                if (isHighlighted) {
+                    el.classList.remove('highlighted');
+                } else {
+                    el.classList.add('highlighted');
+                }
+            });
+
+            if (btn) {
+                btn.innerHTML = isHighlighted 
+                    ? '<i class="fa-solid fa-eye"></i> Afficher / Masquer les adjectifs'
+                    : '<i class="fa-solid fa-eye-slash"></i> Masquer les adjectifs';
+            }
+        }
+
+        // SOUND & AUDIO LOGIC
+        function playSound(type) {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                if (type === 'correct') {
+                    osc.frequency.setValueAtTime(523.25, ctx.currentTime); // C5
+                    osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1); // E5
+                    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+                    osc.start(ctx.currentTime);
+                    osc.stop(ctx.currentTime + 0.3);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, ctx.currentTime); // A3
+                    osc.frequency.setValueAtTime(164.81, ctx.currentTime + 0.15); // E3
+                    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.35);
+                    osc.start(ctx.currentTime);
+                    osc.stop(ctx.currentTime + 0.35);
+                } else if (type === 'win') {
+                    if (typeof confetti === 'function') {
+                        confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+                    }
+                }
+            } catch (e) {
+                console.log('Audio Context error:', e);
+            }
+        }
+
+        // GAME BANK OF DATA (20 items per game)
+        const game1Bank = [
+            { question: "C'est une ____ voiture ____.", adj: "rouge", position: "after", phraseBefore: "C'est une rouge voiture.", phraseAfter: "C'est une voiture rouge.", correct: "after", explain: "Les couleurs se placent APRÈS le nom." },
+            { question: "J'ai vu un ____ film ____.", adj: "bon", position: "before", phraseBefore: "Je me suis régalé devant ce bon film.", phraseAfter: "C'est un film bon.", correct: "before", explain: "'Bon' exprime le jugement, il se place AVANT le nom." },
+            { question: "Elle porte une ____ robe ____.", adj: "jolie", position: "before", phraseBefore: "Elle porte une jolie robe.", phraseAfter: "Elle porte une robe jolie.", correct: "before", explain: "'Joli' exprime la beauté, il se place AVANT le nom." },
+            { question: "Il habite dans une ____ maison ____.", adj: "grande", position: "before", phraseBefore: "Il habite dans une grande maison.", phraseAfter: "Il habite dans une maison grande.", correct: "before", explain: "'Grand' exprime la taille, il se place AVANT le nom." },
+            { question: "C'est un ____ exercice ____.", adj: "difficile", position: "after", phraseBefore: "C'est un difficile exercice.", phraseAfter: "C'est un exercice difficile.", correct: "after", explain: "La plupart des adjectifs descriptifs se placent APRÈS le nom." },
+            { question: "Voici le ____ jour ____ de classe.", adj: "premier", position: "before", phraseBefore: "Voici le premier jour de classe.", phraseAfter: "Voici le jour premier de classe.", correct: "before", explain: "Les nombres ordinaux (premier, deuxième...) se placent AVANT le nom." },
+            { question: "J'ai un ____ ordinateur ____.", adj: "nouveau", position: "before", phraseBefore: "J'ai un nouvel ordinateur.", phraseAfter: "J'ai un ordinateur nouveau.", correct: "before", explain: "'Nouveau' exprime l'âge/nouveauté, il se place AVANT le nom." },
+            { question: "Ce sont des ____ étudiants ____.", adj: "italiens", position: "after", phraseBefore: "Ce sont des italiens étudiants.", phraseAfter: "Ce sont des étudiants italiens.", correct: "after", explain: "Les adjectifs de nationalité se placent APRÈS le nom." },
+            { question: "Nous mangeons un ____ gâteau ____.", adj: "délicieux", position: "before", phraseBefore: "Nous mangeons un délicieux gâteau.", phraseAfter: "Nous mangeons un gâteau délicieux.", correct: "before", explain: "'Délicieux' exprime le jugement/la qualité, il se place AVANT le nom." },
+            { question: "C'est un ____ ami ____.", adj: "vieux", position: "before", phraseBefore: "C'est un vieil ami.", phraseAfter: "C'est un ami vieux.", correct: "before", explain: "'Vieux' exprime l'âge, il se place AVANT le nom." },
+            { question: "Il a acheté une ____ table ____.", adj: "ronde", position: "after", phraseBefore: "Il a acheté une ronde table.", phraseAfter: "Il a acheté une table ronde.", correct: "after", explain: "Les formes géométriques se placent APRÈS le nom." },
+            { question: "J'ai passé un ____ moment ____.", adj: "mauvais", position: "before", phraseBefore: "J'ai passé un mauvais moment.", phraseAfter: "J'ai passé un moment mauvais.", correct: "before", explain: "'Mauvais' exprime le jugement, il se place AVANT le nom." },
+            { question: "C'est une ____ histoire ____.", adj: "courte", position: "after", phraseBefore: "C'est une courte histoire.", phraseAfter: "C'est une histoire courte.", correct: "after", explain: "En général, la description de longueur spécifique va après." },
+            { question: "C'est un ____ manteau ____.", adj: "beau", position: "before", phraseBefore: "C'est un beau manteau.", phraseAfter: "C'est un manteau beau.", correct: "before", explain: "'Beau' exprime la beauté, il se place AVANT le nom." },
+            { question: "Elle écoute de la ____ musique ____.", adj: "classique", position: "after", phraseBefore: "Elle écoute de la classique musique.", phraseAfter: "Elle écoute de la musique classique.", correct: "after", explain: "Les genres et styles musicaux se placent APRÈS le nom." },
+            { question: "C'est son ____ voyage ____.", adj: "deuxième", position: "before", phraseBefore: "C'est son deuxième voyage.", phraseAfter: "C'est son voyage deuxième.", correct: "before", explain: "'Deuxième' (nombre) se place AVANT le nom." },
+            { question: "C'est un ____ garçon ____.", adj: "jeune", position: "before", phraseBefore: "C'est un jeune garçon.", phraseAfter: "C'est un garçon jeune.", correct: "before", explain: "'Jeune' exprime l'âge, il se place AVANT le nom." },
+            { question: "Il porte un ____ pantalon ____.", adj: "noir", position: "after", phraseBefore: "Il porte un noir pantalon.", phraseAfter: "Il porte un pantalon noir.", correct: "after", explain: "La couleur se place toujours APRÈS le nom." },
+            { question: "J'ai reçu un ____ cadeau ____.", adj: "gros", position: "before", phraseBefore: "J'ai reçu un gros cadeau.", phraseAfter: "J'ai reçu un cadeau gros.", correct: "before", explain: "'Gros' exprime la taille, il se place AVANT le nom." },
+            { question: "C'est une ____ idée ____.", adj: "excellente", position: "before", phraseBefore: "C'est une excellente idée.", phraseAfter: "C'est une idée excellente.", correct: "before", explain: "'Excellente' (jugement) se place AVANT le nom." }
+        ];
+
+        const game2Bank = [
+            {
+                options: ["C'est une maison grande.", "C'est une grande maison.", "C'est grande une maison.", "C'est un grande maison."],
+                correct: 1,
+                explain: "'Grand' se place AVANT le nom et 'maison' est féminin (une grande maison)."
+            },
+            {
+                options: ["J'ai acheté des chaussures noires.", "J'ai acheté des noires chaussures.", "J'ai acheté des chaussures noir.", "J'ai acheté des chaussures noire."],
+                correct: 0,
+                explain: "'Chaussures' est féminin pluriel -> adjectif de couleur 'noires' placé APRÈS."
+            },
+            {
+                options: ["C'est un bel arbre.", "C'est un beau arbre.", "C'est un belle arbre.", "C'est un arbre bel."],
+                correct: 0,
+                explain: "Devant un nom masculin commençant par une voyelle ('arbre'), 'beau' devient 'bel'."
+            },
+            {
+                options: ["Elle lit un livre intéressant.", "Elle lit un intéressant livre.", "Elle lit un livre intéressante.", "Elle lit une livre intéressant."],
+                correct: 0,
+                explain: "'Intéressant' se place APRÈS le nom 'livre' (masculin)."
+            },
+            {
+                options: ["C'est un vieille homme.", "C'est un vieux homme.", "C'est un vieil homme.", "C'est un homme vieil."],
+                correct: 2,
+                explain: "Devant un nom masculin commençant par un 'h' muet ('homme'), 'vieux' devient 'vieil'."
+            },
+            {
+                options: ["Ce sont de petites fleurs.", "Ce sont de fleurs petites.", "Ce sont des petite fleurs.", "Ce sont des petits fleurs."],
+                correct: 0,
+                explain: "'Petite' se place AVANT le nom et s'accorde au féminin pluriel ('petites')."
+            },
+            {
+                options: ["Il a un voiture bleu.", "Il a une bleu voiture.", "Il a une voiture bleue.", "Il a une voiture bleu."],
+                correct: 2,
+                explain: "'Voiture' est féminin -> 'bleue', placé APRÈS le nom."
+            },
+            {
+                options: ["J'habite au premier étage.", "J'habite au étage premier.", "J'habite au première étage.", "J'habite à le premier étage."],
+                correct: 0,
+                explain: "'Premier' (nombre) se place AVANT le nom 'étage' (masculin)."
+            },
+            {
+                options: ["C'est une bonne idée.", "C'est une idée bonne.", "C'est un bon idée.", "C'est une bon idée."],
+                correct: 0,
+                explain: "'Bon' (jugement) se place AVANT le nom. Idée est féminin -> 'bonne'."
+            },
+            {
+                options: ["Voici un nouveau élève.", "Voici un bel élève.", "Voici un nouvel élève.", "Voici un jeune élève."],
+                correct: 2,
+                explain: "'Nouveau' devient 'nouvel' devant une voyelle (élève)."
+            },
+            {
+                options: ["Elle porte un chapeau rond.", "Elle porte un rond chapeau.", "Elle porte un chapeau ronde.", "Elle porte une chapeau rond."],
+                correct: 0,
+                explain: "Les formes géométriques ('rond') se placent APRÈS le nom."
+            },
+            {
+                options: ["C'est un film très mauvais.", "C'est un très mauvais film.", "C'est mauvais un très film.", "C'est un film mauvaise."],
+                correct: 1,
+                explain: "'Mauvais' (jugement) se place AVANT le nom."
+            },
+            {
+                options: ["J'ai deux jeunes sœurs.", "J'ai deux sœurs jeunes.", "J'ai deux jeune sœurs.", "J'ai deux sœurs jeune."],
+                correct: 0,
+                explain: "'Jeune' (âge) se place AVANT le nom et s'accorde au pluriel ('jeunes')."
+            },
+            {
+                options: ["C'est une robe blanche.", "C'est une blanche robe.", "C'est un robe blanc.", "C'est une robe blanc."],
+                correct: 0,
+                explain: "La couleur 'blanche' se place APRÈS le nom féminin 'robe'."
+            },
+            {
+                options: ["C'est un gros problème.", "C'est un problème gros.", "C'est une grosse problème.", "C'est un grosse problème."],
+                correct: 0,
+                explain: "'Gros' (taille) se place AVANT le nom masculin 'problème'."
+            },
+            {
+                options: ["Il boit de l'eau froide.", "Il boit de l'eau froid.", "Il boit de la froide eau.", "Il boit de l'eau froides."],
+                correct: 0,
+                explain: "L'adjectif de température 'froide' se place APRÈS le nom féminin 'eau'."
+            },
+            {
+                options: ["C'est la deuxième fois.", "C'est la fois deuxième.", "C'est le deuxième fois.", "C'est une fois deuxième."],
+                correct: 0,
+                explain: "'Deuxième' (nombre) se place AVANT le nom."
+            },
+            {
+                options: ["Ce sont des garçons sympathiques.", "Ce sont des sympathiques garçons.", "Ce sont des garçon sympathique.", "Ce sont des garçons sympathique."],
+                correct: 0,
+                explain: "'Sympathiques' se place généralement APRÈS et s'accorde au pluriel."
+            },
+            {
+                options: ["C'est un endroit magnifique.", "C'est un magnifique endroit.", "C'est une endroit magnifique.", "C'est un magnifiques endroit."],
+                correct: 0,
+                explain: "L'adjectif 'magnifique' se place APRÈS le nom masculin 'endroit'."
+            },
+            {
+                options: ["J'ai de longs cheveux.", "J'ai de cheveux longs.", "J'ai des cheveux long.", "J'ai des longs cheveux."],
+                correct: 0,
+                explain: "'Long' (taille) se place AVANT le nom : 'de longs cheveux'."
+            }
+        ];
+
+        const game3Bank = [
+            { nom: "des filles", adj: "petit", target: "des petites filles", clue: "Taille (avant + féminin pluriel)" },
+            { nom: "un livre", adj: "intéressant", target: "un livre intéressant", clue: "Description (après + masculin singulier)" },
+            { nom: "une voiture", adj: "beau", target: "une belle voiture", clue: "Beauté (avant + féminin singulier)" },
+            { nom: "des étudiants", adj: "italien", target: "des étudiants italiens", clue: "Nationalité (après + masculin pluriel)" },
+            { nom: "un homme", adj: "vieux", target: "un vieil homme", clue: "Âge + voyelle/h (avant + masculin singulier)" },
+            { nom: "des maisons", adj: "grand", target: "des grandes maisons", clue: "Taille (avant + féminin pluriel)" },
+            { nom: "un chat", adj: "noir", target: "un chat noir", clue: "Couleur (après + masculin singulier)" },
+            { nom: "une idée", adj: "bon", target: "une bonne idée", clue: "Jugement (avant + féminin singulier)" },
+            { nom: "un ordinateur", adj: "nouveau", target: "un nouvel ordinateur", clue: "Âge + voyelle (avant + masculin singulier)" },
+            { nom: "des robes", adj: "joli", target: "de jolies robes", clue: "Beauté (avant + féminin pluriel)" },
+            { nom: "une histoire", adj: "long", target: "une longue histoire", clue: "Taille (avant + féminin singulier)" },
+            { nom: "un appartement", adj: "moderne", target: "un appartement moderne", clue: "Description (après + masculin singulier)" },
+            { nom: "des fleurs", adj: "rouge", target: "des fleurs rouges", clue: "Couleur (après + féminin pluriel)" },
+            { nom: "un élève", adj: "beau", target: "un bel élève", clue: "Beauté + voyelle (avant + masculin singulier)" },
+            { nom: "des gâteaux", adj: "délicieux", target: "des gâteaux délicieux", clue: "Description (après + masculin pluriel)" },
+            { nom: "une dame", adj: "jeune", target: "une jeune dame", clue: "Âge (avant + féminin singulier)" },
+            { nom: "un projet", adj: "important", target: "un projet important", clue: "Description (après + masculin singulier)" },
+            { nom: "la fois", adj: "premier", target: "la première fois", clue: "Nombre (avant + féminin singulier)" },
+            { nom: "des exercices", adj: "mauvais", target: "de mauvais exercices", clue: "Jugement (avant + masculin pluriel)" },
+            { nom: "un sac", adj: "lourd", target: "un sac lourd", clue: "Description (après + masculin singulier)" }
+        ];
+
+        // GAME STATE
+        let currentGame = 0;
+        let currentQuestions = [];
+        let currentQuestionIndex = 0;
+        let sessionScore = 0;
+        let globalScore = parseInt(localStorage.getItem('fle_adj_global_score') || '0');
+
+        document.getElementById('global-score-display').innerText = globalScore + " pts";
+
+        function startGame(gameNumber) {
+            currentGame = gameNumber;
+            currentQuestionIndex = 0;
+            sessionScore = 0;
+
+            let bank = [];
+            if (gameNumber === 1) bank = [...game1Bank];
+            if (gameNumber === 2) bank = [...game2Bank];
+            if (gameNumber === 3) bank = [...game3Bank];
+
+            currentQuestions = shuffleArray(bank).slice(0, 5);
+
+            document.getElementById('game-menu').classList.add('hidden');
+            document.getElementById('game-end-screen').classList.add('hidden');
+            document.getElementById('game-play-area').classList.remove('hidden');
+
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const q = currentQuestions[currentQuestionIndex];
+            const container = document.getElementById('game-question-container');
+            const feedback = document.getElementById('game-feedback');
+            const nextBtn = document.getElementById('next-q-btn');
+
+            feedback.classList.add('hidden');
+            nextBtn.classList.add('hidden');
+
+            document.getElementById('question-count-text').innerText = `Question ${currentQuestionIndex + 1} / 5`;
+            document.getElementById('session-score-text').innerText = `Score : ${sessionScore} pts`;
+            document.getElementById('game-progress-bar').style.width = `${((currentQuestionIndex + 1) / 5) * 100}%`;
+
+            let html = '';
+
+            if (currentGame === 1) {
+                html = `
+                    <div class="text-center space-y-4">
+                        <span class="inline-block bg-blue-100 text-brand-blue font-bold px-3 py-1 rounded-full text-xs uppercase">Jeu 1 • Positionnement</span>
+                        <h4 class="text-xl sm:text-2xl font-bold text-gray-800">Où se place l'adjectif <span class="text-brand-red font-extrabold underline">"${q.adj}"</span> ?</h4>
+                        
+                        <div class="p-4 bg-amber-50 rounded-2xl border border-amber-200 text-lg sm:text-xl font-semibold text-gray-800">
+                            ${q.question}
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                            <button onclick="checkGame1Answer('before')" class="opt-btn bg-white hover:bg-brand-blue hover:text-white border-2 border-brand-blue text-brand-blue font-bold p-4 rounded-2xl transition shadow flex flex-col items-center gap-1">
+                                <span class="text-xs uppercase opacity-75">Option A (Avant le nom)</span>
+                                <span class="text-base sm:text-lg">"${q.phraseBefore}"</span>
+                            </button>
+                            <button onclick="checkGame1Answer('after')" class="opt-btn bg-white hover:bg-brand-blue hover:text-white border-2 border-brand-blue text-brand-blue font-bold p-4 rounded-2xl transition shadow flex flex-col items-center gap-1">
+                                <span class="text-xs uppercase opacity-75">Option B (Après le nom)</span>
+                                <span class="text-base sm:text-lg">"${q.phraseAfter}"</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else if (currentGame === 2) {
+                html = `
+                    <div class="space-y-4">
+                        <div class="text-center">
+                            <span class="inline-block bg-red-100 text-brand-red font-bold px-3 py-1 rounded-full text-xs uppercase">Jeu 2 • La Bonne Phrase</span>
+                            <h4 class="text-xl sm:text-2xl font-bold text-gray-800 mt-1">Choisis la phrase correcte :</h4>
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-3 pt-2">
+                            ${q.options.map((opt, idx) => `
+                                <button onclick="checkGame2Answer(${idx})" class="opt-btn w-full text-left bg-white hover:bg-amber-100 border-2 border-gray-300 font-bold p-4 rounded-2xl transition shadow-sm flex items-center gap-3 text-base sm:text-lg text-gray-800">
+                                    <span class="w-8 h-8 rounded-full bg-brand-blue/10 text-brand-blue flex items-center justify-center font-bold text-sm shrink-0">${String.fromCharCode(65 + idx)}</span>
+                                    <span>${opt}</span>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else if (currentGame === 3) {
+                html = `
+                    <div class="space-y-4 text-center">
+                        <span class="inline-block bg-green-100 text-green-700 font-bold px-3 py-1 rounded-full text-xs uppercase">Jeu 3 • Production & Accord</span>
+                        <h4 class="text-xl sm:text-2xl font-bold text-gray-800">Écris le groupe nominal complet :</h4>
+
+                        <div class="bg-gray-50 p-4 rounded-2xl border border-gray-200 flex flex-wrap justify-center items-center gap-4 text-base sm:text-lg font-bold">
+                            <div class="bg-white px-4 py-2 rounded-xl border shadow-sm">Nom : <span class="text-brand-blue">${q.nom}</span></div>
+                            <div class="text-gray-400"><i class="fa-solid fa-plus"></i></div>
+                            <div class="bg-white px-4 py-2 rounded-xl border shadow-sm">Adjectif : <span class="text-brand-red">${q.adj}</span></div>
+                        </div>
+
+                        <!-- BOUTON INDICE INTERACTIF -->
+                        <div id="clue-container" class="my-2">
+                            <button type="button" onclick="toggleClue()" id="clue-btn" class="text-xs bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold px-3 py-1.5 rounded-lg border border-amber-300 transition inline-flex items-center gap-1">
+                                <i class="fa-solid fa-lightbulb text-amber-500"></i> Afficher l'indice
+                            </button>
+                            <p id="clue-text" class="text-xs text-gray-600 italic mt-2 hidden bg-amber-50 p-2 rounded-lg border border-amber-200 max-w-sm mx-auto">Indice : ${q.clue}</p>
+                        </div>
+
+                        <div class="max-w-md mx-auto pt-2 space-y-3">
+                            <input type="text" id="g3-input" placeholder="Écris ici..." class="w-full text-center border-2 border-brand-blue rounded-2xl px-4 py-3 text-lg font-bold focus:outline-none focus:ring-4 focus:ring-amber-200" onkeypress="if(event.key==='Enter') checkGame3Answer()">
+                            <button onclick="checkGame3Answer()" class="w-full bg-brand-blue hover:bg-brand-blue-hover text-white font-bold py-3 rounded-2xl shadow transition">
+                                Valider ma réponse
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+        }
+
+        function toggleClue() {
+            const clueText = document.getElementById('clue-text');
+            const clueBtn = document.getElementById('clue-btn');
+            if (clueText && clueBtn) {
+                if (clueText.classList.contains('hidden')) {
+                    clueText.classList.remove('hidden');
+                    clueBtn.innerHTML = '<i class="fa-solid fa-lightbulb text-amber-500"></i> Masquer l\'indice';
+                } else {
+                    clueText.classList.add('hidden');
+                    clueBtn.innerHTML = '<i class="fa-solid fa-lightbulb text-amber-500"></i> Afficher l\'indice';
+                }
+            }
+        }
+
+        function disableOptions() {
+            document.querySelectorAll('.opt-btn').forEach(btn => {
+                btn.disabled = true;
+                btn.classList.add('opacity-80', 'cursor-not-allowed');
+            });
+        }
+
+        function checkGame1Answer(chosen) {
+            disableOptions();
+            const q = currentQuestions[currentQuestionIndex];
+            const isCorrect = chosen === q.correct;
+            showFeedback(isCorrect, q.explain);
+        }
+
+        function checkGame2Answer(chosenIdx) {
+            disableOptions();
+            const q = currentQuestions[currentQuestionIndex];
+            const isCorrect = chosenIdx === q.correct;
+            showFeedback(isCorrect, q.explain);
+        }
+
+        function checkGame3Answer() {
+            const inputEl = document.getElementById('g3-input');
+            if (!inputEl || inputEl.disabled) return;
+
+            const userAns = inputEl.value.trim().toLowerCase().replace(/\s+/g, ' ');
+            const q = currentQuestions[currentQuestionIndex];
+            const targetAns = q.target.toLowerCase();
+
+            inputEl.disabled = true;
+            const isCorrect = (userAns === targetAns);
+
+            showFeedback(isCorrect, isCorrect ? `Bravo ! Se dit : "${q.target}"` : `La bonne réponse était : "${q.target}".`);
+        }
+
+        function showFeedback(isCorrect, explanation) {
+            const feedback = document.getElementById('game-feedback');
+            const nextBtn = document.getElementById('next-q-btn');
+
+            feedback.classList.remove('hidden', 'bg-green-100', 'text-green-800', 'bg-red-100', 'text-red-800', 'shake');
+
+            if (isCorrect) {
+                playSound('correct');
+                sessionScore += 10;
+                globalScore += 10;
+                localStorage.setItem('fle_adj_global_score', globalScore);
+                document.getElementById('global-score-display').innerText = globalScore + " pts";
+
+                feedback.classList.add('bg-green-100', 'text-green-800');
+                feedback.innerHTML = `<i class="fa-solid fa-circle-check text-xl mr-2 text-green-600"></i> <strong>Excellente réponse ! (+10 pts)</strong><br><span class="font-normal text-sm">${explanation}</span>`;
+            } else {
+                playSound('wrong');
+                feedback.classList.add('bg-red-100', 'text-red-800', 'shake');
+                feedback.innerHTML = `<i class="fa-solid fa-circle-xmark text-xl mr-2 text-red-600"></i> <strong>Oups, ce n'est pas tout à fait ça !</strong><br><span class="font-normal text-sm">${explanation}</span>`;
+            }
+
+            document.getElementById('session-score-text').innerText = `Score : ${sessionScore} pts`;
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < currentQuestions.length) {
+                renderQuestion();
+            } else {
+                endGameSession();
+            }
+        }
+
+        function endGameSession() {
+            playSound('win');
+            document.getElementById('game-play-area').classList.add('hidden');
+            document.getElementById('game-end-screen').classList.remove('hidden');
+            document.getElementById('end-session-score').innerText = `${sessionScore} / 50 pts`;
+            document.getElementById('save-confirm-msg').classList.add('hidden');
+        }
+
+        function restartCurrentGame() {
+            startGame(currentGame);
+        }
+
+        function backToGameMenu() {
+            document.getElementById('game-play-area').classList.add('hidden');
+            document.getElementById('game-end-screen').classList.add('hidden');
+            document.getElementById('game-menu').classList.remove('hidden');
+        }
+
+        function saveScore() {
+            const nameInput = document.getElementById('player-name');
+            const name = nameInput.value.trim() || 'Anonyme';
+
+            let leaderboard = JSON.parse(localStorage.getItem('fle_adj_leaderboard') || '[]');
+            leaderboard.push({ name: name, score: globalScore, date: new Date().toLocaleDateString('fr-FR') });
+            
+            leaderboard.sort((a, b) => b.score - a.score);
+            leaderboard = leaderboard.slice(0, 5);
+
+            localStorage.setItem('fle_adj_leaderboard', JSON.stringify(leaderboard));
+            document.getElementById('save-confirm-msg').classList.remove('hidden');
+            loadLeaderboard();
+        }
+
+        function loadLeaderboard() {
+            const listEl = document.getElementById('leaderboard-list');
+            let leaderboard = JSON.parse(localStorage.getItem('fle_adj_leaderboard') || '[]');
+
+            if (leaderboard.length === 0) {
+                listEl.innerHTML = '<p class="text-gray-500 italic">Aucun score enregistré pour l\'instant. Sois le premier !</p>';
+                return;
+            }
+
+            listEl.innerHTML = leaderboard.map((item, idx) => `
+                <div class="flex justify-between items-center bg-amber-50 p-2.5 rounded-xl border border-amber-200">
+                    <div class="flex items-center gap-3">
+                        <span class="w-6 h-6 rounded-full ${idx === 0 ? 'bg-amber-400 text-white' : 'bg-gray-200 text-gray-700'} flex items-center justify-center font-bold text-xs">${idx + 1}</span>
+                        <span class="font-bold text-gray-800">${escapeHtml(item.name)}</span>
+                    </div>
+                    <span class="font-black text-brand-blue">${item.score} pts</span>
+                </div>
+            `).join('');
+        }
+
+        function escapeHtml(text) {
+            return text.replace(/[&<>"']/g, function(m) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m];
+            });
+        }
+
+        function shuffleArray(array) {
+            return array.sort(() => Math.random() - 0.5);
+        }
+
+        // Initialize application view
+        window.addEventListener('DOMContentLoaded', () => {
+            switchTab('page1');
+            loadLeaderboard();
+        });
+    </script>
+</body>
+</html>
